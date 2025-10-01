@@ -9,6 +9,7 @@ import Root from './components/Root/Root';
 import Laptops from './components/Laptops/Laptops';
 import Users from './components/Users/Users';
 import Users2 from './components/Users2/Users2';
+import UserDetails from './components/UserDetails/UserDetails';
 
 const usersPromise = fetch ('https://jsonplaceholder.typicode.com/users').then (res => res.json());
 
@@ -33,8 +34,14 @@ Component : Root,
       element : <Suspense fallback = {<span>Loading........</span>} >
 <Users2   usersPromise ={usersPromise}  ></Users2>
       </Suspense>
-    }
+    },
+  {
+    path : 'users/:userId',
+    loader : ({params}) => fetch('https://jsonplaceholder.typicode.com/users'),
+    Component: UserDetails
+  }
     ],
+
   },
   {
     path: '/about',
