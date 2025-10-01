@@ -1,4 +1,4 @@
-import { Component, StrictMode } from 'react';
+import { Component, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { createBrowserRouter, RouterProvider, Outlet } from 'react-router-dom';
@@ -7,8 +7,10 @@ import Room from './components/Room/Room';
 import Mobiles from './components/Mobiles/Mobiles';
 import Root from './components/Root/Root';
 import Laptops from './components/Laptops/Laptops';
+import Users from './components/Users/Users';
+import Users2 from './components/Users2/Users2';
 
-
+const usersPromise = fetch ('https://jsonplaceholder.typicode.com/users').then (res => res.json());
 
 
 const router = createBrowserRouter([
@@ -20,7 +22,18 @@ Component : Root,
       {path : 'mobiles', Component:Mobiles},
       {
         path : 'laptops', Component: Laptops
-      }
+      },
+    {
+      path : 'users',
+      loader : () => fetch('https://jsonplaceholder.typicode.com/users'),
+       Component : Users
+    },
+    {
+      path :'users2',
+      element : <Suspense fallback = {<span>Loading........</span>} >
+<Users2   usersPromise ={usersPromise}  ></Users2>
+      </Suspense>
+    }
     ],
   },
   {
@@ -39,6 +52,7 @@ Component : Root,
     path: '/app2',
     element: <App />,
   },
+  
 ]);
 
 createRoot(document.getElementById('root')).render(
