@@ -37,9 +37,11 @@ Component : Root,
     },
   {
     path : 'users/:userId',
-    loader : ({params}) => fetch('https://jsonplaceholder.typicode.com/users'),
+    loader : ({params}) =>{
+      console.log('params inside the leader',params.userId);
+      fetch(`https://jsonplaceholder.typicode.com/users/${params.userId}`)},
     Component: UserDetails
-  }
+    }
     ],
 
   },
